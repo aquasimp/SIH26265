@@ -36,4 +36,4 @@ Open `http://localhost:3000`. Optional `NEXT_PUBLIC_PORTAL_DATE` defaults to `20
 - **Simulated integrations:** Bank confirmations come from [src/lib/mockBankService.ts](src/lib/mockBankService.ts), and `POST /api/ocr-extract` ([src/app/api/ocr-extract/route.ts](src/app/api/ocr-extract/route.ts)) returns pre-authored mock JSON templates rather than running OCR on uploaded files. No real funds move.
 - **Demo role switching:** API requests read the client-supplied `x-user-role` header with no real authentication or session management.
 - **Pinned reference date & parallel routes:** Maturity calculations default to `2026-10-30`. The app includes overlapping prototype routes (`/blueprint-analysis`, `/dashboard`, and both `/verification` and `/bank-verification`).
-- **No license or CI:** No `LICENSE` file or GitHub Actions workflow is present yet.
+- **No CI:** No GitHub Actions workflow is configured. **License:** [Apache-2.0](LICENSE).
