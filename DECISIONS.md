@@ -4,10 +4,10 @@ This document records key design, technical, and domain decisions made autonomou
 
 ---
 
-## ADR-01: Dual Repository Layer (SQLite via Prisma + Deterministic In-Memory Fallback)
-- **Context**: The app must be fully deployable locally (fast, inspectable SQLite database) and deployable on serverless environments (e.g. Vercel) where SQLite write access may be restricted.
-- **Decision**: Implement a repository pattern (`src/lib/store/db.ts`). When running in a standard Node environment with SQLite available, Prisma/better-sqlite3 is utilized. When running in a serverless environment or when SQLite file writing is disallowed, it automatically falls back to an in-memory mutable store initialized with the exact same deterministic seed dataset.
-- **Consequence**: Zero deploy-time surprises; tests and browser demos work immediately with `npm run dev`.
+## ADR-01: In-Memory Singleton Repository Store
+- **Context**: The prototype needs to work out of the box locally and in serverless previews (e.g., Vercel) without provisioning an external database.
+- **Decision**: Implement a pure in-memory mutable singleton (`global.__aicte_store`) in `src/lib/store/db.ts`, initialized once per runtime with deterministic seed data from `src/lib/store/seedData.ts`. There is no Prisma or SQLite database in this repository.
+- **Consequence**: `npm run dev` and tests work with zero database setup, but mutations reset on server restart or serverless cold start.
 
 ---
 
@@ -36,13 +36,14 @@ This document records key design, technical, and domain decisions made autonomou
 
 ## ADR-04: Transparent Attention Score Formula (No Black-Box AI)
 - **Context**: Officers need a triage mechanism to prioritize urgent instruments without relying on non-auditable or opaque "AI" scores.
-- **Decision**: Implement an explicit, transparent 100-point Attention Score formula:
+- **Decision**: Implement an explicit, transparent 100-point Attention Score formula in `src/lib/rules/attentionScore.ts` (weights configurable via `src/lib/config.ts`, capped at 100):
   $$\text{Score} = w_{\text{maturity}} + w_{\text{discrepancies}} + w_{\text{verification}} + w_{\text{renewal}}$$
-  - **Maturity Urgency** (0 to 40 pts): Overdue = 40; $\le 7$ days = 35; $\le 30$ days = 25; $\le 90$ days = 15; $> 90$ days = 0.
-  - **Discrepancy Severity** (0 to 30 pts): Any Critical unaddressed flag = 30; High = 20; Advisory = 10; None = 0.
-  - **Verification Status** (0 to 20 pts): Mismatch / Failed = 20; Pending / Unverified = 15; Bank Confirmed = 0.
-  - **Renewal / Overdue Status** (0 to 10 pts): Overdue renewal = 10; On schedule = 0.
-- **UX**: Clicking the attention score badge opens a mathematical breakdown modal displaying the formula and exact point weights for that instrument.
+  - **Maturity Urgency** (0 to 40 pts, relative to `getTodayDateString()`, default `2026-10-30`): Overdue (`< 0` days) = 40; `<= 7` days = 36; `<= 15` days = 30; `<= 30` days = 24; `<= 60` days = 16; `<= 90` days = 10; `> 90` days = 0.
+  - **Discrepancy Severity** (0 to 30 pts): Any open `CRITICAL` flag = 30; open `HIGH` flag = 20; any other open flag = 10; none = 0.
+  - **Verification Status** (0 to 20 pts): `MISMATCH` = 20; `MANUAL_REVIEW_REQUIRED` / `SOURCE_UNAVAILABLE` = 15; `UNVERIFIED` / `VERIFICATION_PENDING` = 10; `BANK_CONFIRMED` = 0.
+  - **Renewal / Overdue Status** (0 to 10 pts): `MATURED` or `DEFICIENT` status = 10; all other statuses = 0.
+  - **Risk Tiers**: `CRITICAL` (`>= 70`), `ELEVATED` (`>= 45`), `MODERATE` (`>= 25`), `LOW` (`< 25`).
+- **UX**: Clicking the attention score badge opens a breakdown popover showing the exact point contribution per factor.
 
 ---
 
@@ -70,7 +71,7 @@ This document records key design, technical, and domain decisions made autonomou
 
 ---
 
-## ADR-08: OCR-Assisted Intake Architecture
-- **Context**: Manual typing of FDR details is prone to clerical errors and takes days. We need demo-ready real OCR extraction with visual region mapping.
-- **Decision**: Provide client-side and API-based OCR parsing with pre-calibrated sample FDR templates for demo scenarios. Display an animated laser scanning sweep over the document, draw bounding boxes around detected regions, display confidence percentages per field, and mandate human confirmation before submission.
+## ADR-08: Simulated OCR Intake Architecture (Mock Templates)
+- **Context**: Manual typing of FDR details is error-prone, so the intake screen demonstrates a review-before-submit workflow with field bounding boxes and confidence badges.
+- **Decision**: `POST /api/ocr-extract` (`src/app/api/ocr-extract/route.ts`) returns pre-authored mock JSON templates (`STANDARD_SBI` and `MISMATCH_HDFC_IFSC`) after a simulated 350 ms delay rather than running real OCR on uploaded files. The UI animates a scan overlay, plots bounding boxes and confidence scores, and requires human confirmation before committing to the in-memory store.
 
