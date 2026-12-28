@@ -40,8 +40,8 @@ This document records the comprehensive QA audit, root-cause analyses, visual ve
   - Implemented `formatCompactDuration(days)` in `src/lib/formatters.ts`: durations $\ge 365$ days render human-friendly compact units (e.g. `7y 4m`, `6y 9m`), while durations $< 365$ days render `NNNd`.
   - Added full day count in tooltip (`title`) and `aria-label` for accessibility.
   - Refactored `CircularValidityRing.tsx` to an SVG coordinate space `viewBox="0 0 48 48"` with center-anchored text (`text-anchor="middle"`) and tabular numerals (`font-variant-numeric: tabular-nums`).
-- **Before Screenshot**: `media_1793341754939_12b7adfa.jpg`
-- **After Screenshot**: `screenshots/table-after.png`, `screenshots/audit/table-after-fixed.png`
+- **Before Screenshot**: *(not committed in repository)*
+- **After Screenshot**: `docs/screenshots/table-after.png`, `docs/screenshots/audit/table-after-fixed.png`
 
 ---
 
@@ -58,8 +58,8 @@ This document records the comprehensive QA audit, root-cause analyses, visual ve
   - Rendered a full 100% stroke in high-visibility danger color (`var(--status-danger)` / `#dc2626`).
   - Added soft red radial fill tint (`rgba(220, 38, 38, 0.12)`).
   - Styled `MAT` with bold 11px font (weight 800) and `EXPIRED` with 7.5px font (weight 800) in dark red (`#991b1b`), achieving $>7:1$ contrast ratio meeting WCAG AAA.
-- **Before Screenshot**: `media_1793341752457_af8407b2.png`
-- **After Screenshot**: `screenshots/table-after.png`, `screenshots/audit/table-after-fixed.png`
+- **Before Screenshot**: *(not committed in repository)*
+- **After Screenshot**: `docs/screenshots/table-after.png`, `docs/screenshots/audit/table-after-fixed.png`
 
 ---
 
@@ -80,8 +80,8 @@ This document records the comprehensive QA audit, root-cause analyses, visual ve
     - Row B: *Government College of Technology, Coimbatore* (`1-9876543210`)
   - Added collision detection indicator `COLLISION (2 Inst.)` in the UI to clearly explain the cross-institutional link.
   - Added automated unit test suite `tests/fdrDuplicates.test.ts` (4 passing tests) to guarantee collision records have distinct IDs and keys.
-- **Before Screenshot**: `media_1793341752457_af8407b2.png`
-- **After Screenshot**: `screenshots/table-after.png`, `screenshots/audit/table-after-fixed.png`
+- **Before Screenshot**: *(not committed in repository)*
+- **After Screenshot**: `docs/screenshots/table-after.png`, `docs/screenshots/audit/table-after-fixed.png`
 
 ---
 
@@ -99,8 +99,8 @@ This document records the comprehensive QA audit, root-cause analyses, visual ve
   - Created `src/lib/severity.ts` defining canonical `SeverityTier` (`CRITICAL`, `HIGH`, `MEDIUM`, `LOW`, `OK`) with unified semantic tokens (`bg`, `text`, `border`, `ringColor`).
   - Implemented mapping helpers `mapScoreToSeverity`, `mapFlagSeverityToTier`, and `mapUrgencyToTier`.
   - Applied single severity mapping uniformly across `AttentionQueueTable.tsx`, `CircularValidityRing.tsx`, and `src/app/repository/page.tsx`.
-- **Before Screenshot**: `media_1793341752457_af8407b2.png`
-- **After Screenshot**: `screenshots/table-after.png`
+- **Before Screenshot**: *(not committed in repository)*
+- **After Screenshot**: `docs/screenshots/table-after.png`
 
 ---
 
@@ -116,8 +116,8 @@ This document records the comprehensive QA audit, root-cause analyses, visual ve
 - **Fix Description**:
   - Implemented interactive, accessible `ScoreFactorBadge` popover component in `AttentionQueueTable.tsx`.
   - Clicking the badge opens a structured breakdown displaying each of the 4 factors, individual point contributions, and exact rationale.
-- **Before Screenshot**: `media_1793341752457_af8407b2.png`
-- **After Screenshot**: `screenshots/audit/score-popover-1440.png`
+- **Before Screenshot**: *(not committed in repository)*
+- **After Screenshot**: *(not committed in repository)*
 
 ---
 
@@ -134,8 +134,8 @@ This document records the comprehensive QA audit, root-cause analyses, visual ve
   - Dynamically sorted rows by `calculateAttentionScore(fdr).totalScore` descending ($90 \rightarrow 70 \rightarrow 60 \rightarrow 36$).
   - Updated header to render dynamic count: `Showing Top {instruments.length}`.
   - Added skeleton pulse state during async fetch.
-- **Before Screenshot**: `media_1793341752457_af8407b2.png`
-- **After Screenshot**: `screenshots/audit/table-after-fixed.png`
+- **Before Screenshot**: *(not committed in repository)*
+- **After Screenshot**: `docs/screenshots/audit/table-after-fixed.png`
 
 ---
 
@@ -170,10 +170,10 @@ This document records the comprehensive QA audit, root-cause analyses, visual ve
   - Above 768px (`hidden md:block`), full responsive tables are retained.
   - Verified across all viewports: zero horizontal scroll (`hasOverflow: false`).
 - **Screenshots**:
-  - `screenshots/mobile-390-queue.png`
-  - `screenshots/audit/dashboard-mobile-390.png`
-  - `screenshots/audit/repository-mobile-390.png`
-  - `screenshots/audit/release-workflow-mobile-390.png`
+  - `docs/screenshots/mobile-390-queue.png`
+  - `docs/screenshots/audit/dashboard-mobile-390.png`
+  - `docs/screenshots/audit/repository-mobile-390.png`
+  - `docs/screenshots/audit/release-workflow-mobile-390.png`
 
 ---
 
@@ -192,7 +192,7 @@ This document records the comprehensive QA audit, root-cause analyses, visual ve
     - Title fluid sizing: `text-sm sm:text-base md:text-lg`.
     - Moved secondary controls into mobile navigation drawer.
     - All touch targets increased to minimum $44 \times 44\text{px}$.
-- **Screenshots**: `screenshots/audit/dashboard-mobile-390.png`
+- **Screenshots**: `docs/screenshots/audit/dashboard-mobile-390.png`
 
 ---
 
@@ -210,7 +210,7 @@ This document records the comprehensive QA audit, root-cause analyses, visual ve
     - Sliding drawer from left with focus trap, backdrop click, Escape key dismiss, and route transition closure.
     - Fixed bottom navigation bar with 5 primary touch actions (Console, Repo, Intake, Release, Menu).
     - Integrated safe-area insets (`padding-bottom: env(safe-area-inset-bottom)`).
-- **Screenshots**: `screenshots/audit/mobile-drawer-open-390.png`
+- **Screenshots**: *(not committed in repository)*
 
 ---
 
@@ -251,7 +251,7 @@ This document records the comprehensive QA audit, root-cause analyses, visual ve
     - Window: `rounded-t-2xl sm:rounded-lg max-h-[92dvh] flex flex-col`.
     - Scrollable bodies with `overflow-y-auto`.
     - Minimum $44 \times 44\text{px}$ touch targets for close and action buttons.
-- **Screenshots**: `screenshots/audit/demo-modal-1440.png`, `screenshots/audit/command-palette-1440.png`
+- **Screenshots**: `docs/screenshots/audit/demo-modal-1440.png`, `docs/screenshots/audit/command-palette-1440.png`
 
 ---
 
@@ -267,7 +267,7 @@ This document records the comprehensive QA audit, root-cause analyses, visual ve
 - **Fix Description**:
   - Added responsive stacked card view for mobile (`block md:hidden`), presenting each regulatory stage with traditional vs automated metrics and efficiency gains.
   - Kept full tabular view on tablet/desktop (`hidden md:block`).
-- **Screenshots**: `screenshots/audit/metrics-mobile-390.png`, `screenshots/audit/metrics-desktop-1440.png`
+- **Screenshots**: `docs/screenshots/audit/metrics-mobile-390.png`, `docs/screenshots/audit/metrics-desktop-1440.png`
 
 ---
 

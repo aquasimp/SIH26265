@@ -1,6 +1,13 @@
 import { describe, it, expect } from "vitest";
 import { calculateAttentionScore } from "@/lib/rules/attentionScore";
+import { getTodayDateString, parseDateParts } from "@/lib/formatters";
 import { FdrInstrument } from "@/types/fdr";
+
+function shiftReferenceDate(offsetDays: number): string {
+  const parts = parseDateParts(getTodayDateString())!;
+  const shifted = new Date(Date.UTC(parts.year, parts.month, parts.day + offsetDays));
+  return shifted.toISOString().split("T")[0];
+}
 
 describe("Transparent Attention Score Engine", () => {
   const mockFdr = (overrides: Partial<FdrInstrument> = {}): FdrInstrument => ({
@@ -36,10 +43,8 @@ describe("Transparent Attention Score Engine", () => {
   });
 
   it("should elevate score when maturity is critically approaching <= 7 days", () => {
-    // 5 days from today
-    const inFiveDays = new Date();
-    inFiveDays.setDate(inFiveDays.getDate() + 5);
-    const res = calculateAttentionScore(mockFdr({ maturityDate: inFiveDays.toISOString().split("T")[0] }));
+    // 5 days from the portal reference date (2026-10-30 by default)
+    const res = calculateAttentionScore(mockFdr({ maturityDate: shiftReferenceDate(5) }));
     expect(res.maturityScore.points).toBeGreaterThanOrEqual(30);
     expect(res.totalScore).toBeGreaterThanOrEqual(30);
   });
@@ -66,10 +71,8 @@ describe("Transparent Attention Score Engine", () => {
 
   it("should cap max total score at 100", () => {
     // All bad conditions: overdue, critical flag, mismatch, matured
-    const past = new Date();
-    past.setDate(past.getDate() - 30);
     const fdr = mockFdr({
-      maturityDate: past.toISOString().split("T")[0],
+      maturityDate: shiftReferenceDate(-30),
       status: "MATURED",
       verificationStatus: "MISMATCH",
       discrepancies: [
