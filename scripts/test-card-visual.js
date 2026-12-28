@@ -310,6 +310,7 @@ async function testCardVisual() {
 
   await page.setContent(html, { waitUntil: 'networkidle0' });
   const outShot = path.join(__dirname, '../screenshots/test-card-visual.png');
+  fs.mkdirSync(path.dirname(outShot), { recursive: true });
   await page.screenshot({ path: outShot });
   console.log('Updated visual test screenshot saved to', outShot);
 
