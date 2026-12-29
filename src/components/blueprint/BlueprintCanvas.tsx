@@ -73,9 +73,7 @@ export function BlueprintCanvas({
 
   return (
     <div className="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xs flex flex-col gap-3.5 select-none">
-      {/* =========================================================================
-          SECTION HEADER & VERIFICATION BADGE
-          ========================================================================= */}
+      {/* Section Header & Verification Badge */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
         <div>
           <div className="text-[11px] font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400">
@@ -93,9 +91,7 @@ export function BlueprintCanvas({
         </div>
       </div>
 
-      {/* =========================================================================
-          TOOLBAR 1: LAYER TOGGLES & ZOOM CONTROLS
-          ========================================================================= */}
+      {/* Toolbar 1: Layer Toggles & Zoom Controls */}
       <div className="flex flex-wrap items-center justify-between gap-2.5">
         {/* Layer selector buttons */}
         <div className="flex flex-wrap items-center gap-2">
@@ -207,9 +203,7 @@ export function BlueprintCanvas({
         </div>
       </div>
 
-      {/* =========================================================================
-          TOOLBAR 2: SCALE CALIBRATION BAR
-          ========================================================================= */}
+      {/* Toolbar 2: Scale Calibration Bar */}
       <div className="bg-sky-50/70 dark:bg-sky-950/20 border border-sky-200/80 dark:border-sky-900/40 rounded-xl px-3.5 py-2 flex flex-wrap items-center justify-between gap-3 text-xs">
         <div className="flex items-center gap-2">
           <span className="font-mono font-bold text-sky-800 dark:text-sky-300 flex items-center gap-1.5">
@@ -248,9 +242,7 @@ export function BlueprintCanvas({
         </div>
       </div>
 
-      {/* =========================================================================
-          MAIN CAD VECTOR BLUEPRINT CANVAS (OR CADASTRAL MAP VIEW)
-          ========================================================================= */}
+      {/* Main CAD Vector Blueprint Canvas (or Cadastral Map View) */}
       <div className="relative w-full h-[400px] sm:h-[450px] bg-[#0A1120] rounded-xl overflow-hidden border border-slate-800 shadow-inner">
         {/* Subtle coordinate grid pattern */}
         <div
@@ -566,9 +558,7 @@ export function BlueprintCanvas({
           </div>
         )}
 
-        {/* =========================================================================
-            FLOATING INTERACTIVE HUD TOOLTIP ON HOVER
-            ========================================================================= */}
+        {/* Floating Interactive HUD Tooltip on Hover */}
         {hoveredRoom && viewMode === "blueprint" && (
           <div
             className="absolute z-30 pointer-events-none bg-slate-900/95 backdrop-blur-md text-white border border-sky-400/60 rounded-xl p-3 shadow-2xl text-xs space-y-1.5 transition-all w-60"
@@ -614,9 +604,7 @@ export function BlueprintCanvas({
         )}
       </div>
 
-      {/* =========================================================================
-          SELECTED ROOM INSPECTION MODAL / DRAWER
-          ========================================================================= */}
+      {/* Selected Room Inspection Modal / Drawer */}
       {selectedRoom && (
         <div className="bg-slate-50 dark:bg-slate-800/80 border border-sky-300 dark:border-sky-800 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 animate-glass-in">
           <div className="space-y-1">

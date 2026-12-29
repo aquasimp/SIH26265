@@ -45,7 +45,7 @@ export default function FdrDetailPage() {
   const [isQueryingBank, setIsQueryingBank] = useState(false);
   const [selectedScore, setSelectedScore] = useState<AttentionScoreBreakdown | null>(null);
 
-  // Tab State: 7 Tabs according to Section 5
+  // Tab state (7 tabs)
   const [activeTab, setActiveTab] = useState<
     "overview" | "document" | "verification" | "discrepancies" | "renewal" | "release" | "audit"
   >("overview");

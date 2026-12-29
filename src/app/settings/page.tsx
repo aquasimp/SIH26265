@@ -111,7 +111,7 @@ export default function SettingsPage() {
         </div>
       )}
 
-      {/* Section 1: Validity Reminder Intervals */}
+      {/* Validity reminder intervals */}
       <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-4">
         <div className="border-b border-slate-100 pb-3">
           <h3 className="font-bold text-sm text-slate-900">
@@ -135,7 +135,7 @@ export default function SettingsPage() {
         </div>
       </div>
 
-      {/* Section 2: Escalation Idle Thresholds */}
+      {/* Escalation idle thresholds */}
       <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-4">
         <div className="border-b border-slate-100 pb-3">
           <h3 className="font-bold text-sm text-slate-900">
@@ -197,7 +197,7 @@ export default function SettingsPage() {
         </div>
       </div>
 
-      {/* Section 3: Statutory Deposit Slabs by Discipline */}
+      {/* Statutory deposit slabs by discipline */}
       <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-4">
         <div className="border-b border-slate-100 pb-3">
           <h3 className="font-bold text-sm text-slate-900">

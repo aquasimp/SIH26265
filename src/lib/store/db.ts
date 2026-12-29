@@ -55,9 +55,7 @@ export function resetStore(): void {
   store.currentChainHash = auditLogs.length > 0 ? auditLogs[auditLogs.length - 1].currentHash : "0".repeat(64);
 }
 
-// ----------------------------------------------------------------------------
 // Audit Helper
-// ----------------------------------------------------------------------------
 function recordAudit(
   entityId: string,
   action: AuditLogEntry["action"],
@@ -99,9 +97,7 @@ function recordAudit(
   return entry;
 }
 
-// ----------------------------------------------------------------------------
 // Institution Queries
-// ----------------------------------------------------------------------------
 export function getInstitutions(searchTerm?: string): Institution[] {
   if (!searchTerm) return store.institutions;
   const clean = searchTerm.toLowerCase();
@@ -117,9 +113,7 @@ export function getInstitutionById(id: string): Institution | undefined {
   return store.institutions.find((i) => i.id === id);
 }
 
-// ----------------------------------------------------------------------------
 // FDR Queries & Filters
-// ----------------------------------------------------------------------------
 export interface FdrFilterParams {
   region?: string;
   bank?: string;
@@ -202,9 +196,7 @@ export function getFdrById(id: string): FdrInstrument | undefined {
   };
 }
 
-// ----------------------------------------------------------------------------
 // FDR Actions: Create / Submit
-// ----------------------------------------------------------------------------
 export function createFdr(
   data: Partial<FdrInstrument> & { institutionId: string },
   actor: UserSession
@@ -276,9 +268,7 @@ export function createFdr(
   return newInstrument;
 }
 
-// ----------------------------------------------------------------------------
 // FDR Actions: Mock Bank Verification
-// ----------------------------------------------------------------------------
 export async function verifyFdrWithBank(
   fdrId: string,
   actor: UserSession
@@ -358,9 +348,7 @@ export async function verifyFdrWithBank(
   return { fdr, discrepanciesCount: flags.filter((f) => !f.resolved).length };
 }
 
-// ----------------------------------------------------------------------------
 // FDR Actions: Discrepancy Resolution
-// ----------------------------------------------------------------------------
 export function resolveDiscrepancy(
   fdrId: string,
   flagId: string,
@@ -399,9 +387,7 @@ export function resolveDiscrepancy(
   return fdr;
 }
 
-// ----------------------------------------------------------------------------
 // FDR Actions: Renewal Submission
-// ----------------------------------------------------------------------------
 export function submitRenewal(
   oldFdrId: string,
   newFdrData: Partial<FdrInstrument>,
@@ -438,9 +424,7 @@ export function submitRenewal(
   return { oldFdr, renewalFdr };
 }
 
-// ----------------------------------------------------------------------------
 // FDR Actions: Release & Refund Governance (Hard gate on discrepancies)
-// ----------------------------------------------------------------------------
 export function requestRelease(
   fdrId: string,
   justification: string,
@@ -552,9 +536,7 @@ export function approveReleaseByBureauHead(
   return fdr;
 }
 
-// ----------------------------------------------------------------------------
 // Audit Trail & Cryptographic Verification
-// ----------------------------------------------------------------------------
 export function getAuditTrail(limit = 100): AuditLogEntry[] {
   return [...store.auditLogs].reverse().slice(0, limit);
 }
@@ -563,9 +545,7 @@ export function verifyAuditIntegrity(): AuditVerificationResult {
   return verifyAuditChain(store.auditLogs);
 }
 
-// ----------------------------------------------------------------------------
 // Analytics & Metrics (Simulated from synthetic dataset)
-// ----------------------------------------------------------------------------
 export function getKpiMetrics() {
   const all = store.fdrs;
   const activeCount = all.filter((f) => f.status === "ACTIVE").length;
