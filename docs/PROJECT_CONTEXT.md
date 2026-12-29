@@ -9,7 +9,7 @@
 > **Classification:** Production-Grade Demo Prototype (Deterministic Synthetic Dataset, n = 140)  
 > **Evaluation Date:** 30 October 2026  
 > **Live Demo URL:** [https://aicte-treasury-portal.vercel.app](https://aicte-treasury-portal.vercel.app)  
-> **Repository:** [https://github.com/aquasimp/SIH26265](https://github.com/aquasimp/SIH26265)
+> **Repository:** [https://github.com/aquasimp/aicte-deposit-register](https://github.com/aquasimp/aicte-deposit-register)
 
 ---
 
@@ -988,8 +988,8 @@ Audited across all 12 standard viewport breakpoints using Puppeteer Chrome (`BUG
 ### 17.1 Local Development Setup
 ```bash
 # 1. Clone repository
-git clone https://github.com/aquasimp/SIH26265.git
-cd SIH26265
+git clone https://github.com/aquasimp/aicte-deposit-register.git
+cd aicte-deposit-register
 
 # 2. Install dependencies (Node v18+ required)
 npm install

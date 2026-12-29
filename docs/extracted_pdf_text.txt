@@ -901,8 +901,8 @@ Production Next.js Build: 17 static routes pre-rendered successfully (87.5 kB sh
 Responsive Viewport Audit: 12 viewports crawled via Puppeteer (320px to 1440px) with 0 horizontal overflow [8].
 17. EXECUTION, CONFIGURATION & DEPLOYMENT GUIDE
 # Local Development Setup
-git clone https://github.com/aquasimp/SIH26265.git
-cd SIH26265
+git clone https://github.com/aquasimp/aicte-deposit-register.git
+cd aicte-deposit-register
 npm install
 npm test              # Executes 45 passing unit tests
 npm run lint          # Validates ESLint zero errors
@@ -1041,4 +1041,3 @@ physical paper files with cryptographic certainty, we protect student futures, s
 technical education. Thank you."
 AICTE Central Treasury FDR Portal (SIH26265) REGULATION BUREAU, AICTE NEW DELHI
 Smart India Hackathon 2026 — Official Prototype Dossier Page 24 of 24
-

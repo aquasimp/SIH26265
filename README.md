@@ -1,8 +1,10 @@
 # AICTE Security Deposit Register
 
-A regulatory treasury-workflow prototype for Smart India Hackathon 2026 (PS 26265). It tracks an institution's Fixed Deposit Receipt (FDR) from intake through maturity monitoring, discrepancy review, release gating, and a hash-chained audit trail.
+An unresolved discrepancy should stop a deposit release. This Smart India Hackathon prototype (2026, PS 26265) tracks fixed deposit receipts, compares bank details and shows why a release was blocked.
 
-Demo: https://aicte-treasury-portal.vercel.app/ · Decisions: [DECISIONS.md](DECISIONS.md) · Bug log: [BUGS.md](BUGS.md)
+[Try a blocked release](https://aicte-treasury-portal.vercel.app/repository/fdr-ec-05-release-blocked) · [Release gate test](tests/releaseGate.test.ts) · [Design decisions](DECISIONS.md)
+
+**Demo only.** Bank responses, OCR and user roles are simulated. Use sample records. No funds move.
 
 ![Treasury dashboard with deposit and maturity information](docs/screenshots/01-treasury-dashboard.png)
 
@@ -15,7 +17,7 @@ Demo: https://aicte-treasury-portal.vercel.app/ · Decisions: [DECISIONS.md](DEC
 ## Run locally
 
 ```bash
-npm install
+npm ci
 cp .env.example .env.local
 npm test
 npm run dev
@@ -30,10 +32,8 @@ Open `http://localhost:3000`. Optional `NEXT_PUBLIC_PORTAL_DATE` defaults to `20
 - **Release gate:** [tests/releaseGate.test.ts](tests/releaseGate.test.ts) verifies open discrepancies block release.
 - **Audit chain:** [src/lib/hashChain.ts](src/lib/hashChain.ts) and [tests/hashChain.test.ts](tests/hashChain.test.ts) implement and validate SHA-256 hash chaining.
 
-## Limitations
+## What resets
 
-- **In-memory store only:** State lives in `global.__aicte_store` ([src/lib/store/db.ts](src/lib/store/db.ts)) and resets on server restart or serverless cold start; no Prisma or SQLite database is used.
-- **Simulated integrations:** Bank confirmations come from [src/lib/mockBankService.ts](src/lib/mockBankService.ts), and `POST /api/ocr-extract` ([src/app/api/ocr-extract/route.ts](src/app/api/ocr-extract/route.ts)) returns pre-authored mock JSON templates rather than running OCR on uploaded files. No real funds move.
-- **Demo role switching:** API requests read the client-supplied `x-user-role` header with no real authentication or session management.
-- **Pinned reference date & parallel routes:** Maturity calculations default to `2026-10-30`. The app includes overlapping prototype routes (`/blueprint-analysis`, `/dashboard`, and both `/verification` and `/bank-verification`).
-- **No CI:** No GitHub Actions workflow is configured. **License:** [Apache-2.0](LICENSE).
+The [in-memory store](src/lib/store/db.ts) may reset on a server restart or cold start. The reference date stays fixed to keep the maturity examples repeatable. Role switching is a UI demonstration and provides no authentication. The [bank service](src/lib/mockBankService.ts) and [document extractor](src/app/api/ocr-extract/route.ts) return fixtures.
+
+[Automated checks](.github/workflows/checks.yml) · [Known issues](BUGS.md) · [Apache-2.0](LICENSE)
